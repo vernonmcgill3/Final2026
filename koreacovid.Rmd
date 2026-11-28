@@ -1,7 +1,7 @@
 ---
 title: "Initial Korean covid 19"
-author: "your name here"
-date: "todays date"
+author: "Vernon McGill"
+date: "Nov/27/26"
 output:
   html_document: default
   pdf_document: default
@@ -28,13 +28,50 @@ Research Question: - Is dying independent of sex?
 
 # Introduction
 
+Using kData, can we determine if men and women are equally likely to die of covid19 from data collected in south korea through May 2019?
+
+$H_A$ There is a relationship between gender and death of covid in korea in 2019.  
+
+$H_O$ There is no relationship between gender and death of covid in korea in 2019. 
+
+# Methods
+
+Sex is categrocial. Result is categorical. 
+
 # Data Results
+
+
 
 ## Graphical results    
 
+```{r}
+barchartGC(~result + sex,data=kData)
+barchartGC(~result + sex,data=kData, type="percent")
+
+```
+
+The graph suggests that males are more likely to die than females by covid19. 
+
 ## Numerical results
+
+```{r}
+table1 <- xtabs(~result + sex, data=kData)
+rowPerc(table1)
+colPerc(table1)
+```
+The numerical results shows that out of 100, 64% of males died compared to 36% of females, indicating that males are almost twice as likely to die than woman. 
 
 ## Inferential results 
 
-# Conclusions
+```{r}
+chisq.test(table1)
+chisqtestGC(table1)
+fisher.test(table1)
+```
+The p value is 0.01 which is less than 0.05 so we reject the null hypothesis. 
+We conclude there is a relationship between sex and death from covid 19.
 
+# Conclusions
+To answer the question, can we determine if men and women are equally likely to die of covid19 from data collected in south korea through May 2019?
+
+We reject the null hypothesis and conclude that there is a relationship between sex and death by covid 19 in Korea in 2019. The graphical summary shows that men have an increased likelihood of death than woman. The odds ration shows that men die at a rate of 2.3 times the rate of woman from covid 19. 
